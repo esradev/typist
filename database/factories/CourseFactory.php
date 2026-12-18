@@ -18,7 +18,14 @@ class CourseFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'title' => fake()->sentence(3),
+            'slug' => fake()->unique()->slug(),
+            'level' => fake()->randomElement(['beginner', 'intermediate', 'advanced']),
+            'summary' => fake()->sentence(),
+            'description' => fake()->paragraph(),
+            'estimated_minutes' => 60,
+            'position' => 1,
+            'is_published' => true,
         ];
     }
 }

@@ -18,7 +18,24 @@ class RoleFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->word(),
+            'slug' => fake()->unique()->slug(),
         ];
+    }
+
+    public function learner(): static
+    {
+        return $this->state(fn (): array => [
+            'name' => 'هنرجو',
+            'slug' => 'learner',
+        ]);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn (): array => [
+            'name' => 'مدیر',
+            'slug' => 'admin',
+        ]);
     }
 }
