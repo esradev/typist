@@ -4,7 +4,7 @@ use App\Models\Lesson;
 use App\Models\User;
 use App\Services\LessonAccessService;
 use App\Services\TypingScoreCalculator;
-use Illuminate\Support\CarbonImmutable;
+use Illuminate\Support\Facades\Date;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
@@ -48,7 +48,7 @@ new #[Layout('layouts.public')]
                 'typedText' => ['required', 'string', 'max:10000'],
             ]);
 
-            $startedAt = CarbonImmutable::parse($this->startedAt);
+            $startedAt = Date::parse($this->startedAt);
             $durationSeconds = max(1, (int) $startedAt->diffInSeconds(now()));
             $score = $calculator->calculate(
                 $this->lesson->content,
