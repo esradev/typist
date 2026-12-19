@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
@@ -16,7 +17,7 @@ Route::get('payments/orders/{order:order_number}', [PaymentController::class, 'r
     ->name('payments.result');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', DashboardController::class)->name('dashboard');
     Route::post('packages/{package:slug}/checkout', [PaymentController::class, 'checkout'])
         ->middleware('throttle:10,1')
         ->name('packages.checkout');

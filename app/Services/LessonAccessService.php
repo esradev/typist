@@ -82,7 +82,10 @@ class LessonAccessService
                     fn (Lesson $prerequisite): bool => in_array($prerequisite->id, $completedLessonIds, true),
                 )
             ))
-            ->modelKeys();
+            ->pluck('id')
+            ->map(static fn (int|string $lessonId): int => (int) $lessonId)
+            ->values()
+            ->all();
     }
 
     private function hasActiveCourseAccess(User $user, int $courseId): bool
